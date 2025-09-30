@@ -1,4 +1,4 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, screen } = require('electron');
 const path = require('node:path');
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
@@ -7,10 +7,21 @@ if (require('electron-squirrel-startup')) {
 }
 
 const createWindow = () => {
-  // Create the browser window.
+  // Get primary display size
+  const { width: screenWidth, height: screenHeight } = screen.getPrimaryDisplay().workAreaSize;
+  const winWidth = 260;
+  const winHeight = 240;
+  // Calculate bottom right position
+  const x = screenWidth - winWidth - 10; // 10px from right edge
+  const y = screenHeight - winHeight - 10; // 10px from bottom edge
+
   const mainWindow = new BrowserWindow({
-    width: 800,
-    height: 600,
+    width: winWidth,
+    height: winHeight,
+    x: x,
+    y: y,
+    alwaysOnTop: true,
+    frame: true, // set to false for borderless, true for normal window controls
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
     },
@@ -18,9 +29,6 @@ const createWindow = () => {
 
   // and load the index.html of the app.
   mainWindow.loadFile(path.join(__dirname, 'index.html'));
-
-  // Open the DevTools.
-  mainWindow.webContents.openDevTools();
 };
 
 // This method will be called when Electron has finished

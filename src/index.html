@@ -1,16 +1,27 @@
+  <div class="footer-space"></div>
 <!doctype html>
 <html>
   <head>
     <meta charset="UTF-8" />
-    <title>Stopwatch</title>
-    <link rel="stylesheet" href="index.css" />
+    <title>CASIO</title>
+  <link rel="stylesheet" href="index.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
   </head>
   <body>
-    <p><span id="seconds">00</span>:<span id="tens">00</span></p>
-    <button id="button-start">Search</button>
-    <button id="button-stop">Stop</button>
-    <button id="button-reset">Adjust</button>
+    <div class="stopwatch-row">
+  <span id="main-time"><span id="minutes">00</span><span class="big-colon">:</span><span id="seconds">00</span><span id="tens" class="ms-segment">00</span></span>
+      <button id="button-current-mode" class="mode-display">STW</button>
+    </div>
 
-    <script src="stopwatch.js"></script>
+    <div class="button-container">
+      <button id="button-adjust">Adjust</button>
+      <button id="button-light">Light</button>
+      <button id="button-mode">Mode</button>
+      <button id="button-search">Search</button>
+    </div>
+    
+
+  <script src="stopwatch.js"></script>
+  <script src="mode.js"></script>
   </body>
 </html>

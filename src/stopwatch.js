@@ -1,60 +1,82 @@
-window.onload = function () {
   
-  var seconds = 0; 
-  var tens = 0; 
-  var appendTens = document.getElementById("tens")
-  var appendSeconds = document.getElementById("seconds")
-  var buttonStart = document.getElementById('button-start');
-  var buttonStop = document.getElementById('button-stop');
-  var buttonReset = document.getElementById('button-reset');
-  var Interval ;
+window.addEventListener('DOMContentLoaded', function () {
+  var minutes = 0;
+  var seconds = 0;
+  var tens = 0;
+  var appendMinutes = document.getElementById("minutes");
+  var appendSeconds = document.getElementById("seconds");
+  var appendTens = document.getElementById("tens");
+  var buttonStartStop = document.getElementById('button-search');
+  var buttonReset = document.getElementById('button-adjust');
+  var Interval;
+  var running = false; // track if timer is running
+  var hideMilliseconds = false;
+  var hourCount = 0;
 
-  buttonStart.onclick = function() {
-    
+  function updateDisplay() {
+    appendMinutes.innerHTML = minutes < 10 ? "0" + minutes : minutes;
+    appendSeconds.innerHTML = seconds < 10 ? "0" + seconds : seconds;
+    if (!hideMilliseconds) {
+      appendTens.innerHTML = tens < 10 ? "0" + tens : tens;
+      appendTens.style.display = "inline";
+    } else {
+      appendTens.style.display = "none";
+    }
+  }
+
+  buttonStartStop.onclick = function () {
+    if (!running) {
+      // Start the timer
+      Interval = setInterval(startTimer, 10);
+      running = true;
+    } else {
+      // Stop the timer
+      clearInterval(Interval);
+      running = false;
+    }
+  };
+
+  buttonReset.onclick = function () {
     clearInterval(Interval);
-     Interval = setInterval(startTimer, 10);
+    minutes = 0;
+    seconds = 0;
+    tens = 0;
+    running = false;
+    hideMilliseconds = false;
+    hourCount = 0;
+    updateDisplay();
   }
-  
-  buttonStop.onclick = function() {
-       clearInterval(Interval);
-  }
-  
 
-  buttonReset.onclick = function() {
-     clearInterval(Interval);
-    tens = "00";
-  	seconds = "00";
-    appendTens.innerHTML = tens;
-  	appendSeconds.innerHTML = seconds;
-  }
-  
-   
-  
-  function startTimer () {
-    tens++; 
-    
-    if(tens <= 9){
-      appendTens.innerHTML = "0" + tens;
-    }
-    
-    if (tens > 9){
-      appendTens.innerHTML = tens;
-      
-    } 
-    
-    if (tens > 99) {
-      console.log("seconds");
+  function startTimer() {
+    if (!hideMilliseconds) {
+      tens++;
+      if (tens > 99) {
+        tens = 0;
+        seconds++;
+      }
+      if (seconds > 59) {
+        seconds = 0;
+        minutes++;
+      }
+      if (minutes > 59) {
+        minutes = 0;
+        hourCount++;
+        // Hide milliseconds after 1 hour
+        hideMilliseconds = true;
+      }
+    } else {
       seconds++;
-      appendSeconds.innerHTML = "0" + seconds;
-      tens = 0;
-      appendTens.innerHTML = "0" + 0;
+      if (seconds > 59) {
+        seconds = 0;
+        minutes++;
+      }
+      if (minutes > 59) {
+        minutes = 0;
+      }
     }
-    
-    if (seconds > 9){
-      appendSeconds.innerHTML = seconds;
-    }
-  
+    updateDisplay();
   }
-  
 
-}
+  // Initialize display
+  updateDisplay();
+});
